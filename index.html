@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PHARMA AI ULTIMATE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --blue: #00f2ff; 
+            --purple: #bc13fe; 
+            --dark: #000; 
+            --red: #ff3b3b; 
+            --glass: rgba(255, 255, 255, 0.08);
+            --neon-blue: linear-gradient(135deg, #00f2ff, #0070ff);
+            --neon-purple: linear-gradient(135deg, #bc13fe, #7000ff);
+        }
+        
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; border-radius: 30px; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--dark); color: white; margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        .container { width: 100%; max-width: 480px; }
+
+        h1 { font-size: 3.8rem; background: var(--neon-blue); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 15px 0; font-weight: 800; text-align: center; letter-spacing: -3px; }
+
+        .input-box { width: 100%; padding: 32px; background: var(--glass); border: 2px solid #222; color: white; font-size: 1.5rem; text-align: center; font-weight: 700; outline: none; margin-bottom: 25px; backdrop-filter: blur(10px); }
+
+        .btn-premium { width: 100%; border: none; color: white; font-weight: 800; text-transform: uppercase; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.3s; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .btn-premium:active { transform: scale(0.95); filter: brightness(1.2); }
+
+        .btn-main { padding: 35px; background: var(--neon-purple); font-size: 1.6rem; margin-bottom: 25px; }
+
+        .row-info { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .btn-info { padding: 28px 10px; background: var(--glass); border: 1.5px solid rgba(0,242,255,0.4); font-size: 1.1rem; color: var(--blue); }
+        .btn-info span { font-size: 1.8rem; margin-bottom: 8px; }
+
+        .row-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+        .btn-sec { padding: 25px; background: var(--glass); border: 1.5px solid #333; font-size: 1rem; color: #fff; }
+
+        .btn-scan { padding: 35px; background: var(--neon-blue); font-size: 1.5rem; color: black; margin-bottom: 20px; }
+        .btn-sos { padding: 30px; background: linear-gradient(135deg, #ff3b3b, #8b0000); font-size: 1.4rem; margin-top: 40px; }
+
+        #camera-preview { width: 100%; border-radius: 35px; display: none; margin-bottom: 25px; border: 5px solid var(--blue); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>PHARMA AI</h1>
+    <input type="text" id="userInput" class="input-box" placeholder="Scrivi farmaco o sintomo...">
+
+    <button class="btn-premium btn-main" onclick="window.searchGoogle('ANALISI COMPLETA')">⚡ ANALIZZA ORA</button>
+
+    <div class="row-info">
+        <button class="btn-premium btn-info" onclick="window.searchGoogle('EFFETTI COLLATERALI')"><span>⚠️</span>EFFETTI</button>
+        <button class="btn-premium btn-info" onclick="window.searchGoogle('DOSAGGIO E POSOLOGIA')"><span>💊</span>DOSI</button>
+        <button class="btn-premium btn-info" onclick="window.searchGoogle('MODO D\'USO')"><span>ℹ️</span>USO</button>
+    </div>
+
+    <div class="row-secondary">
+        <button class="btn-premium btn-sec" onclick="window.openMaps()">📍 FARMACIE</button>
+        <button class="btn-premium btn-sec" onclick="window.searchGoogle('TRADUZIONE BUGIARDINO')">🌍 TRADUCI</button>
+    </div>
+
+    <button class="btn-premium btn-scan" onclick="window.openCamera()">📷 APRI FOTOCAMERA</button>
+    
+    <button class="btn-premium btn-sos" onclick="window.searchGoogle('PRIMO SOCCORSO EMERGENZA')">🚨 SOS 1° SOCCORSO</button>
+</div>
+
+<script>
+    // FUNZIONE RICERCA GOOGLE OTTIMIZZATA
+    window.searchGoogle = function(tipo) {
+        const val = document.getElementById('userInput').value.trim();
+        if (!val) { alert("Per favore, inserisci un testo!"); return; }
+
+        // Costruiamo una query specifica per ottenere risultati medici autorevoli
+        const query = `${val} ${tipo} bugiardino ufficiale`;
+        const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+        
+        window.open(searchUrl, "_blank");
+    };
+
+    // FUNZIONE MAPPE
+    window.openMaps = function() {
+        const val = document.getElementById('userInput').value.trim();
+        const query = val ? `farmacie+aperte+di+turno+a+${encodeURIComponent(val)}` : "farmacie+aperte+di+turno+vicino+a+me";
+        window.open(`https://www.google.it/maps/search/${query}`, "_blank");
+    };
+
+    // FUNZIONE FOTOCAMERA (Visualizzazione semplice)
+    window.openCamera = async function() {
+        alert("La funzione Camera richiede un server HTTPS. Per ora, usa la ricerca testuale per massima affidabilità.");
+    };
+</script>
+</body>
+</html>
